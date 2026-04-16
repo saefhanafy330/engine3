@@ -1,0 +1,210 @@
+═══════════════════════════════════════════════════════════════════
+                    MAKINA DEPLOYMENT FLOW
+═══════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    STEP 1: PREPARE                              │
+└─────────────────────────────────────────────────────────────────┘
+
+    Terminal:
+    ┌───────────────────────────────────────────┐
+    │  $ npm install                            │
+    │  $ npm run build                          │
+    └───────────────────────────────────────────┘
+                        ↓
+    Creates: /dist folder (your deployable site)
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│              STEP 2: CHOOSE PLATFORM                            │
+└─────────────────────────────────────────────────────────────────┘
+
+┌──────────────┐   ┌──────────────┐   ┌──────────────┐   ┌──────────────┐
+│   NETLIFY    │   │   VERCEL     │   │ GITHUB PAGES │   │  CLOUDFLARE  │
+│   (Easiest)  │   │   (Fast)     │   │ (Free)       │   │  (Global)    │
+└──────────────┘   └──────────────┘   └──────────────┘   └──────────────┘
+       ↓                  ↓                  ↓                  ↓
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│                   NETLIFY FLOW                                  │
+└─────────────────────────────────────────────────────────────────┘
+
+    Method A: Drag & Drop
+    ┌───────────────────────────────────────────┐
+    │  1. Go to app.netlify.com/drop            │
+    │  2. Drag /dist folder                     │
+    │  3. LIVE! ✅                               │
+    └───────────────────────────────────────────┘
+
+    Method B: CLI
+    ┌───────────────────────────────────────────┐
+    │  $ npx netlify-cli deploy --prod \        │
+    │      --dir=dist                           │
+    └───────────────────────────────────────────┘
+
+    ✓ Uses: netlify.toml (auto-configured)
+    ✓ URL: https://your-site.netlify.app
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    VERCEL FLOW                                  │
+└─────────────────────────────────────────────────────────────────┘
+
+    ┌───────────────────────────────────────────┐
+    │  $ npx vercel --prod                      │
+    │    → Follow prompts                       │
+    │    → LIVE! ✅                              │
+    └───────────────────────────────────────────┘
+
+    ✓ Uses: vercel.json (auto-configured)
+    ✓ URL: https://your-site.vercel.app
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│                 GITHUB PAGES FLOW                               │
+└─────────────────────────────────────────────────────────────────┘
+
+    ┌───────────────────────────────────────────┐
+    │  $ git init                               │
+    │  $ git add .                              │
+    │  $ git commit -m "Deploy MAKINA"          │
+    │  $ git remote add origin YOUR_REPO        │
+    │  $ git push -u origin main                │
+    └───────────────────────────────────────────┘
+                        ↓
+    GitHub Settings → Pages → Source: GitHub Actions
+                        ↓
+    Workflow auto-runs → LIVE! ✅
+
+    ✓ Uses: .github/workflows/deploy.yml (auto-configured)
+    ✓ URL: https://username.github.io/makina
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│                CLOUDFLARE PAGES FLOW                            │
+└─────────────────────────────────────────────────────────────────┘
+
+    Web Dashboard:
+    ┌───────────────────────────────────────────┐
+    │  1. pages.cloudflare.com                  │
+    │  2. Connect GitHub repo                   │
+    │  3. Build: npm run build                  │
+    │  4. Output: dist                          │
+    │  5. Deploy → LIVE! ✅                      │
+    └───────────────────────────────────────────┘
+
+    ✓ URL: https://makina.pages.dev
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│                  STEP 3: VERIFY                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+    Check these on your live site:
+    ✓ Homepage loads
+    ✓ All routes work (/, /compare, /glossary, /engines/*)
+    ✓ Mobile responsive
+    ✓ HTTPS enabled 🔒
+    ✓ Fast load time
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│                 STEP 4: CUSTOM DOMAIN (Optional)                │
+└─────────────────────────────────────────────────────────────────┘
+
+    Platform Dashboard → Domains → Add Custom Domain
+                        ↓
+    Update DNS records as shown
+                        ↓
+    SSL auto-configures → makina.com LIVE! ✅
+
+
+═══════════════════════════════════════════════════════════════════
+                      FILE LOCATIONS
+═══════════════════════════════════════════════════════════════════
+
+    Configuration Files:
+    ├── /index.html              → HTML entry
+    ├── /src/main.tsx            → React entry
+    ├── /netlify.toml            → Netlify config
+    ├── /vercel.json             → Vercel config
+    ├── /public/_redirects       → SPA routing
+    └── /.github/workflows/      → GitHub Actions
+
+    Build Output:
+    └── /dist/                   → Your deployable site
+        ├── index.html
+        ├── assets/
+        │   ├── *.js
+        │   ├── *.css
+        │   └── *.svg
+        ├── robots.txt
+        └── sitemap.xml
+
+
+═══════════════════════════════════════════════════════════════════
+                     TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════
+
+    Problem: Build fails
+    Solution:
+    ┌───────────────────────────────────────────┐
+    │  $ rm -rf node_modules dist               │
+    │  $ npm install                            │
+    │  $ npm run build                          │
+    └───────────────────────────────────────────┘
+
+    Problem: Routes show 404
+    Solution: Already fixed! Config files handle this.
+
+    Problem: Site looks broken
+    Solution: Hard refresh (Ctrl+Shift+R or Cmd+Shift+R)
+
+
+═══════════════════════════════════════════════════════════════════
+                      QUICK REFERENCE
+═══════════════════════════════════════════════════════════════════
+
+    Fastest Deploy:     Netlify Drop (2 min)
+    Best Performance:   Vercel or Cloudflare (3 min)
+    Free Forever:       GitHub Pages (5 min)
+    Most Control:       Manual upload to any host
+
+    Expected Build Time:  30-60 seconds
+    Expected Site Size:   ~2MB total
+    Expected Load Time:   < 2 seconds
+
+
+═══════════════════════════════════════════════════════════════════
+                    DEPLOYMENT CHECKLIST
+═══════════════════════════════════════════════════════════════════
+
+    Pre-Deploy:
+    ☐ npm install completed
+    ☐ npm run build successful
+    ☐ /dist folder created
+    ☐ No console errors
+
+    Post-Deploy:
+    ☐ Site loads at URL
+    ☐ HTTPS active
+    ☐ All routes work
+    ☐ Mobile tested
+    ☐ Performance checked
+
+
+═══════════════════════════════════════════════════════════════════
+                       CONGRATULATIONS!
+═══════════════════════════════════════════════════════════════════
+
+    You're ready to deploy MAKINA! Choose a platform above and
+    follow the flow. Your premium automotive engine reference will
+    be live in minutes.
+
+    Questions? See:
+    - DEPLOY-NOW.md     (Quick deploy guide)
+    - DEPLOYMENT.md     (Detailed platform docs)
+    - START-HERE.md     (Overview)
+
+═══════════════════════════════════════════════════════════════════
